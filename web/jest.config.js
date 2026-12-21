@@ -14,13 +14,21 @@ module.exports = async () => {
         collectCoverageFrom: ["src/js/**/*.{js,jsx,ts,tsx}"],
         transform: {
             "^.+\\.[jt]sx?$": [
-                "esbuild-jest",
+                "@swc/jest",
                 {
-                    loaders: {
-                        ".js": "tsx",
+                    jsc: {
+                        parser: {
+                            syntax: "typescript",
+                            tsx: true,
+                            decorators: false,
+                        },
+                        transform: {
+                            react: {
+                                runtime: "automatic",
+                            },
+                        },
+                        target: "es2020",
                     },
-                    format: "cjs",
-                    sourcemap: true,
                 },
             ],
         },
